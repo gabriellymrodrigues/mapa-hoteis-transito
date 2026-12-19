@@ -22,12 +22,11 @@ destinação, categoria, informações de hospedagem, contatos, regras e links
 disponíveis nos detalhes do catálogo. Dez registros não tinham categoria
 informada na fonte e permanecem sem categoria.
 
-O catálogo oficial não publica coordenadas. Os pins são posições estáticas
-geocodificadas com [Nominatim/OpenStreetMap](https://operations.osmfoundation.org/policies/nominatim/)
-e armazenadas em `js/coordinate-overrides.js`. Quando o geocodificador confirma
-o número do endereço ou identifica a instalação, o pin é marcado como endereço;
-quando localiza apenas a via, o número não é confirmado; os demais pins usam
-uma posição aproximada do município. O mapa e os popups informam essa diferença.
+O catálogo oficial não publica coordenadas. As posições e suas fontes ficam
+junto aos hotéis em `js/data.js`. Foram comparadas com fontes cartográficas:
+quando confirmam o número do endereço ou a instalação, o pin é marcado como
+endereço; quando localizam apenas a via, o número não é confirmado. Os demais
+pins são aproximações municipais. O mapa e os popups informam essa diferença.
 Use **Rotas** para navegar ao endereço publicado pela DAP. O site não faz
 chamadas de geocodificação em tempo real.
 

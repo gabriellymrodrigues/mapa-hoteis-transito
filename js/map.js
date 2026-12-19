@@ -1,18 +1,4 @@
-const coordinateOverrides = window.coordinateOverrides || {};
-const registros = Array.isArray(window.registros)
-    ? window.registros.map(hotel => {
-        const override = coordinateOverrides[hotel.id];
-        if (!override) return hotel;
-
-        return {
-            ...hotel,
-            coordenadas: {
-                ...override,
-                fonte: "OpenStreetMap Nominatim"
-            }
-        };
-    })
-    : [];
+const registros = Array.isArray(window.registros) ? window.registros : [];
 
 const searchInput = document.getElementById("search");
 const stateFilter = document.getElementById("stateFilter");
