@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulte os endereços e informações públicas dos meios de hospedagem do Exército Brasileiro.">
+    <title>Meios de Hospedagem do Exército Brasileiro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+</head>
+<body>
+    <header>
+        <h1>Meios de Hospedagem do Exército Brasileiro</h1>
+        <p>Consulte endereços, contatos e informações públicas da Rede Rosa da Fonseca</p>
+    </header>
+
+    <main class="container">
+        <section class="filters">
+            <input
+                type="text"
+                id="search"
+                placeholder="Pesquisar por hotel, cidade, endereço, contato..."
+                aria-label="Pesquisar registros"
+            >
+
+            <select id="stateFilter" aria-label="Filtrar por estado">
+                <option value="">Todos os estados</option>
+            </select>
+
+            <select id="destinationFilter" aria-label="Filtrar por destinação">
+                <option value="">Todas as destinações</option>
+            </select>
+
+            <select id="categoryFilter" aria-label="Filtrar por categoria">
+                <option value="">Todas as categorias</option>
+            </select>
+        </section>
+
+        <section class="summary">
+            <p id="total" aria-live="polite">Carregando hospedagens...</p>
+            <p>Dados consultados em <time datetime="2026-12-19">19/12/2026</time> na
+                <a href="https://www.dap.eb.mil.br/index.php/meios-de-hospedagem?view=catalogo" target="_blank" rel="noopener noreferrer">página oficial da DAP</a>.
+            </p>
+        </section>
+
+        <section class="content">
+            <section class="map-panel" aria-labelledby="mapHeading">
+                <div class="map-heading">
+                    <div>
+                        <h2 id="mapHeading">Mapa das hospedagens</h2>
+                        <p id="mapStatus" aria-live="polite">Carregando os pontos do mapa...</p>
+                    </div>
+                </div>
+                <div id="map" role="application" aria-label="Mapa interativo do Brasil com as hospedagens"></div>
+                <p class="map-attribution">A precisão dos pins varia entre endereço/instalação, via sem número confirmado e município. Use “Rotas” para navegar ao endereço da DAP. Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Coordenadas estáticas calculadas com <a href="https://operations.osmfoundation.org/policies/nominatim/" target="_blank" rel="noopener noreferrer">Nominatim</a>.</p>
+            </section>
+            <aside class="sidebar">
+                <h2>Hospedagens</h2>
+                <div id="hotelList" aria-live="polite"></div>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto independente e não oficial. Informações reproduzidas do catálogo público da
+            <a href="https://www.dap.eb.mil.br/index.php/meios-de-hospedagem?view=catalogo" target="_blank" rel="noopener noreferrer">Diretoria de Assistência ao Pessoal</a>.
+        </p>
+        <p>Confirme disponibilidade, contatos e condições de hospedagem diretamente com a instituição responsável.</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/coordinate-overrides.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

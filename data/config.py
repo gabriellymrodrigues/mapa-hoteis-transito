@@ -1,1 +1,0 @@
-SHEET_ID = "18cJl_Y3nOoCv-6gv918OjQQhtxm7RbbEJyOpB3KdQU8"

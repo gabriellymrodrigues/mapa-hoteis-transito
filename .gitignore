@@ -1,20 +1,4 @@
-# Ambientes virtuais
-venv/
-.venv/
-
-# Cache Python
-__pycache__/
-*.py[cod]
-
-# Credenciais e configurações privadas
-.env
-.env.*
-service_account.json
-credentials.json
-
-# Arquivos gerados
-output/
-
-# Arquivos do sistema operacional
 .DS_Store
 Thumbs.db
+.vscode/
+*.log
